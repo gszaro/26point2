@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="card shadow-lg">
+        <div class="card-header bg-primary text-white">
+            <h3 class="mb-0">{{ workout.get_workout_type_display }} on {{ workout.date }}</h3>
+        </div>
+        <div class="card-body">
+            <p><strong>Distance:</strong> {{ workout.distance }} mi</p>
+            <p><strong>Duration:</strong> {{ workout.duration }}</p>
+            <p><strong>Notes:</strong> {{ workout.notes|default:"No notes" }}</p>
+        </div>
+        <div class="card-footer d-flex justify-content-between">
+            <a href="{% url 'edit_workout' workout.pk %}" class="btn btn-outline-primary">✏️ Edit</a>
+            <a href="{% url 'delete_workout' workout.pk %}" class="btn btn-outline-danger">🗑 Delete</a>
+            <a href="{% url 'workout_list' %}" class="btn btn-secondary">⬅ Back</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

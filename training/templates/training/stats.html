@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1 class="mb-0">📊 Training Stats</h1>
+        <a href="{% url 'export_csv' %}" class="btn btn-outline-primary">
+            📥 Export Workouts (CSV)
+        </a>
+    </div>
+
+    <!-- Summary Cards -->
+    <div class="row">
+        <div class="col-md-3"><div class="card text-center shadow"><div class="card-body"><h6>Total Workouts</h6><p class="display-6">{{ total_workouts }}</p></div></div></div>
+        <div class="col-md-3"><div class="card text-center shadow"><div class="card-body"><h6>Total Distance</h6><p class="display-6">{{ total_distance }} mi</p></div></div></div>
+        <div class="col-md-3"><div class="card text-center shadow"><div class="card-body"><h6>Avg Pace</h6><p class="display-6">{{ avg_pace }} min/mi</p></div></div></div>
+        <div class="col-md-3"><div class="card text-center shadow"><div class="card-body"><h6>Avg Distance</h6><p class="display-6">{{ avg_distance }} mi</p></div></div></div>
+    </div>
+
+    <div class="row mt-3">
+        <div class="col-md-4"><div class="card text-center shadow"><div class="card-body"><h6>Avg Duration</h6><p class="display-6">{{ avg_time }}</p></div></div></div>
+        <div class="col-md-4"><div class="card text-center shadow"><div class="card-body"><h6>Longest Run</h6><p class="display-6">{% if longest_run %}{{ longest_run.distance }} mi{% else %}-{% endif %}</p></div></div></div>
+        <div class="col-md-4"><div class="card text-center shadow"><div class="card-body"><h6>Fastest Pace</h6><p class="display-6">{% if fastest_pace %}{{ fastest_pace }} min/mi{% else %}-{% endif %}</p></div></div></div>
+    </div>
+
+    <!-- Charts -->
+    <div class="row mt-5">
+        <div class="col-md-6">
+            <h4 class="text-center">Workout Breakdown</h4>
+            <canvas id="workoutPie"></canvas>
+        </div>
+        <div class="col-md-6">
+            <h4 class="text-center">Distance Over Time</h4>
+            <canvas id="distanceLine"></canvas>
+        </div>
+    </div>
+
+    <div class="row mt-5">
+        <div class="col-md-12">
+            <h4 class="text-center">Weekly Mileage (last 8 weeks)</h4>
+            <canvas id="weeklyBar"></canvas>
+        </div>
+    </div>
+</div>
+
+<!-- Chart.js -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+    // Pie chart
+    new Chart(document.getElementById('workoutPie'), {
+        type: 'pie',
+        data: {
+            labels: [{% for item in type_counts %}"{{ item.workout_type }}",{% endfor %}],
+            datasets: [{
+                data: [{% for item in type_counts %}{{ item.count }},{% endfor %}],
+                backgroundColor: ["#007bff", "#28a745", "#ffc107", "#17a2b8", "#dc3545"],
+            }]
+        }
+    });
+
+    // Line chart (distance over time)
+    new Chart(document.getElementById('distanceLine'), {
+        type: 'line',
+        data: {
+            labels: [{% for w in workouts %}"{{ w.date }}",{% endfor %}],
+            datasets: [{
+                label: "Distance (mi)",
+                data: [{% for w in workouts %}{{ w.distance }},{% endfor %}],
+                borderColor: "#007bff",
+                fill: false,
+                tension: 0.3
+            }]
+        }
+    });
+
+    // Bar chart (weekly mileage)
+    new Chart(document.getElementById('weeklyBar'), {
+        type: 'bar',
+        data: {
+            labels: [{% for week in weekly_mileage %}"Week {{ week.date__week }}",{% endfor %}],
+            datasets: [{
+                label: "Weekly Mileage",
+                data: [{% for week in weekly_mileage %}{{ week.weekly_distance }},{% endfor %}],
+                backgroundColor: "#28a745"
+            }]
+        }
+    });
+</script>
+{% endblock %}

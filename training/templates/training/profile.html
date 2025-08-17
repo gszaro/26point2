@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% load crispy_forms_tags %}
+
+{% block content %}
+<div class="container mt-5">
+    <h1 class="text-center mb-4">👤 Profile</h1>
+
+    <!-- Messages -->
+    {% if messages %}
+        {% for message in messages %}
+            <div class="alert alert-{{ message.tags }}">{{ message }}</div>
+        {% endfor %}
+    {% endif %}
+
+    <div class="row">
+        <!-- Profile Info Form -->
+        <div class="col-md-6">
+            <div class="card p-4 shadow-sm mb-4">
+                <h4>Update Profile</h4>
+                <form method="post" enctype="multipart/form-data">
+                    {% csrf_token %}
+                    {{ user_form|crispy }}
+                    {{ profile_form|crispy }}
+                    {% if user.profile.profile_picture %}
+                        <div class="text-center my-2">
+                            <img src="{{ user.profile.profile_picture.url }}" alt="Profile picture" class="img-thumbnail rounded-circle" style="max-width: 150px;">
+                        </div>
+                    {% endif %}
+                    <button type="submit" name="update_profile" class="btn btn-primary w-100">Save Changes</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Password Change Form -->
+        <div class="col-md-6">
+            <div class="card p-4 shadow-sm">
+                <h4>Change Password</h4>
+                <form method="post">
+                    {% csrf_token %}
+                    {{ password_form|crispy }}
+                    <button type="submit" name="change_password" class="btn btn-warning w-100">Update Password</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

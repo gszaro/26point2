@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container mt-5" style="max-width: 600px;">
+  <div class="card shadow-lg border-0 rounded-lg text-center">
+    <div class="card-body py-5">
+      <h2 class="mb-3">👋 You have been logged out</h2>
+      <p class="lead">Thanks for using <strong>26point2</strong> — come back soon!</p>
+      <div class="mt-4">
+        <a href="{% url 'login' %}" class="btn btn-primary me-2">Login Again</a>
+        <a href="{% url 'home' %}" class="btn btn-secondary">Back to Home</a>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

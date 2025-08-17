@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container mt-4">
+    <h2 class="mb-4">My Workouts</h2>
+    <a href="{% url 'add_workout' %}" class="btn btn-primary mb-3">➕ Add Workout</a>
+
+    {% if workouts %}
+        <div class="list-group">
+            {% for workout in workouts %}
+                <a href="{% url 'workout_detail' workout.pk %}" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">
+                    <div>
+                        <h5>
+                            <span class="badge 
+                                {% if workout.workout_type == 'LR' %} bg-danger
+                                {% elif workout.workout_type == 'TR' %} bg-warning text-dark
+                                {% elif workout.workout_type == 'IN' %} bg-info text-dark
+                                {% elif workout.workout_type == 'CT' %} bg-success
+                                {% else %} bg-secondary {% endif %}">
+                                {{ workout.get_workout_type_display }}
+                            </span>
+                        </h5>
+                        <p class="mb-1">
+                            <strong>{{ workout.distance }} mi</strong> | 
+                            {{ workout.duration }} | 
+                            {{ workout.date }}
+                        </p>
+                        <small>{{ workout.notes }}</small>
+                    </div>
+                </a>
+            {% endfor %}
+        </div>
+    {% else %}
+        <p>No workouts yet. Start by adding one!</p>
+    {% endif %}
+</div>
+{% endblock %}

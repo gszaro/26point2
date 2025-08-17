@@ -1,0 +1,9 @@
+<h1>{{ request.user.username }}'s Dashboard</h1>
+<a href="{% url 'log_workout' %}">Log a New Workout</a>
+<ul>
+  {% for workout in workouts %}
+    <li>{{ workout.date }} – {{ workout.get_workout_type_display }}: {{ workout.distance }} miles in {{ workout.duration }}</li>
+  {% empty %}
+    <li>No workouts logged yet.</li>
+  {% endfor %}
+</ul>

@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="text-center mt-5">
+    <h1 class="display-4 fw-bold">Welcome to 26point2 🏃‍♂️</h1>
+    <p class="lead">Your personal marathon training tracker.</p>
+
+    {% if user.is_authenticated %}
+        <a href="/workouts/" class="btn btn-primary btn-lg m-2">My Workouts</a>
+        <a href="/workouts/add/" class="btn btn-success btn-lg m-2">Add Workout</a>
+        <a href="/stats/" class="btn btn-info btn-lg m-2">View Stats</a>
+    {% else %}
+        <a href="/accounts/login/" class="btn btn-primary btn-lg m-2">Login</a>
+        <a href="/signup/" class="btn btn-success btn-lg m-2">Sign Up</a>
+    {% endif %}
+</div>
+{% endblock %}

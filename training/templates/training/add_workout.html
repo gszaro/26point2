@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% load crispy_forms_tags %}
+
+{% block content %}
+<div class="container py-5">
+    <h1 class="mb-4">Add Workout</h1>
+
+    <form method="post" class="card p-4 shadow-sm bg-light">
+        {% csrf_token %}
+        
+        <!-- Workout type -->
+        <div class="mb-3">
+            <label class="form-label">Workout Type</label>
+            {{ form.workout_type }}
+        </div>
+
+        <!-- Distance -->
+        <div class="mb-3">
+            <label class="form-label">Distance (miles/km)</label>
+            {{ form.distance }}
+        </div>
+
+        <!-- Duration -->
+        <div class="mb-3">
+            <label class="form-label">Duration</label>
+            {{ form.duration|safe }}
+        </div>
+
+        <!-- Date -->
+        <div class="mb-3">
+            <label class="form-label">Date</label>
+            {{ form.date }}
+        </div>
+
+        <!-- Notes -->
+        <div class="mb-3">
+            <label class="form-label">Notes</label>
+            {{ form.notes }}
+        </div>
+
+        <div class="mt-3">
+            <button type="submit" class="btn btn-primary">Save</button>
+            <a href="{% url 'workout_list' %}" class="btn btn-secondary">Cancel</a>
+        </div>
+    </form>
+</div>
+{% endblock %}
