@@ -1,1 +1,1 @@
-web: gunicorn marathon.wsgi
+web: gunicorn marathon.wsgi --log-file -
