@@ -1,6 +1,7 @@
 from django import forms
 from django.core.exceptions import ValidationError
 from django.contrib.auth.models import User
+from django.utils.safestring import mark_safe  
 from datetime import timedelta
 from .models import Workout, Profile
 
@@ -9,9 +10,15 @@ from .models import Workout, Profile
 class DurationInput(forms.MultiWidget):
     def __init__(self, attrs=None):
         widgets = [
-            forms.NumberInput(attrs={"min": 0, "class": "form-control", "style": "width:100px;", "placeholder": "0"}),
-            forms.NumberInput(attrs={"min": 0, "max": 59, "class": "form-control", "style": "width:100px;", "placeholder": "0"}),
-            forms.NumberInput(attrs={"min": 0, "max": 59, "class": "form-control", "style": "width:100px;", "placeholder": "0"}),
+            forms.NumberInput(attrs={
+                "min": 0, "class": "form-control", "style": "width:100px;", "placeholder": "0"
+            }),
+            forms.NumberInput(attrs={
+                "min": 0, "max": 59, "class": "form-control", "style": "width:100px;", "placeholder": "0"
+            }),
+            forms.NumberInput(attrs={
+                "min": 0, "max": 59, "class": "form-control", "style": "width:100px;", "placeholder": "0"
+            }),
         ]
         super().__init__(widgets, attrs)
 
@@ -36,7 +43,8 @@ class DurationInput(forms.MultiWidget):
             f"<div class='text-center'><label>Minutes</label>{self.widgets[1].render(name + '_1', value[1], attrs, renderer)}</div>",
             f"<div class='text-center'><label>Seconds</label>{self.widgets[2].render(name + '_2', value[2], attrs, renderer)}</div>",
         ]
-        return f"<div class='d-flex gap-3'>{''.join(rendered_widgets)}</div>"
+        # ✅ mark_safe prevents Django from escaping the HTML
+        return mark_safe(f"<div class='d-flex gap-3'>{''.join(rendered_widgets)}</div>")
 
 
 class DurationField(forms.MultiValueField):
