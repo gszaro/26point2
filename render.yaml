@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: marathon
+    env: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn marathon.wsgi --log-file -
+    envVars:
+      - key: DJANGO_SECRET_KEY
+        generateValue: true
+      - key: DEBUG
+        value: False
+      - key: DATABASE_URL
+        fromDatabase:
+          name: marathon-db
+          property: connectionString
+
+databases:
+  - name: marathon-db
+    plan: free
