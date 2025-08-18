@@ -1,147 +1,60 @@
-# 26point2 – Personal Training Tracker 🏃‍♂️
+26point2
+Marathon Training and Tracking Web Application
 
-## Overview
+Overview
+26point2 is a web application I built to help runners train for marathons and keep track of their progress. Users can create accounts, log runs, follow training plans, and see their results in charts. The idea is to combine training structure with data so runners can stay motivated and reach the 26.2 mile goal.
 
-**26point2** is a full-featured workout tracking application built with Django.  
-It empowers runners, cyclists, swimmers, and fitness enthusiasts to **log workouts, analyze performance, visualize training trends, and stay motivated**.
+The project uses Django for the backend and JavaScript on the frontend. The design is mobile responsive so it works on both computers and phones.
 
-This project was designed with a focus on clean architecture, user experience, and data-driven insights, making it a practical tool for athletes while showcasing advanced Django development skills.
+Distinctiveness and Complexity
+This project is different from the other CS50W projects. It is not a wiki, not an e-commerce store, not an email client, and not a social network. It is built specifically for runners to manage training and performance. That makes it clearly distinct.
 
----
+It is also more complex than the earlier projects:
 
-## Key Features
+- Django models store users, runs, and training plans
+- JavaScript powers interactive charts (like weekly mileage and pace tracking)
+- The app uses forms, validation, authentication, and conditional rendering
+- It is designed to be mobile responsive so it can be used on the go
+- The scope is larger because it combines CRUD, analytics, and data visualization in one place
 
-- **User Authentication**
+File Structure
+app/
+models.py: models for User, Run, TrainingPlan, etc.
+views.py: logic for dashboards, logging runs, training plans
+urls.py: URL routes
+forms.py: Django forms for runs and plans
+templates/: HTML templates (index, dashboard, training plan, login, register)
+static/: CSS, JavaScript, and images (includes chart.js for graphs)
 
-  - Secure signup, login, logout, and password reset flow.
-  - Profile management with profile pictures and personal bios.
-  - Password change and account updates.
+manage.py: Django manage script
+requirements.txt: lists Python packages (Django, psycopg2, etc.)
+README.md: this file
 
-- **Workout Management**
+How to Run
 
-  - Add workouts with type, distance, duration, date, and notes.
-  - Edit and delete workouts directly from the dashboard.
-  - Export all workouts to CSV for external analysis.
+1. Clone the repository:
+   git clone https://github.com/yourusername/26point2.git
+   cd 26point2
 
-- **Advanced Statistics**
+2. Create and activate a virtual environment:
+   python3 -m venv venv
+   source venv/bin/activate
 
-  - Total distance, average pace, average workout duration, and personal records.
-  - Weekly mileage tracking with charts for progress monitoring.
-  - Fastest pace and longest run automatically calculated.
+3. Install requirements:
+   pip install -r requirements.txt
 
-- **Data Visualization**
+4. Run migrations:
+   python manage.py makemigrations
+   python manage.py migrate
 
-  - Interactive charts powered by **Chart.js**:
-    - Workout breakdown by type (pie chart).
-    - Distance over time (line chart).
-    - Weekly mileage trends (bar chart).
+5. Start the server:
+   python manage.py runserver
 
-- **Clean UI**
-  - Built with **Bootstrap 5** for responsiveness and modern styling.
-  - Easy-to-navigate interface with a mobile-friendly navbar.
+6. Open http://127.0.0.1:8000/ in your browser
 
----
+Additional Information
 
-## Tech Stack
-
-- **Backend:** Django 5.2.5
-- **Database:** SQLite (default), easily swappable with PostgreSQL
-- **Frontend:** Bootstrap 5, Chart.js
-- **Forms & Styling:** Django Crispy Forms with Bootstrap5 template pack
-- **Authentication:** Django’s built-in user system with extensions for profiles
-
----
-
-## Installation & Setup
-
-### 1. Clone the Repository
-
-```bash
-git clone https://github.com/<your-username>/26point2.git
-cd 26point2
-```
-
-### 2. Create & Activate a Virtual Environment
-
-```bash
-python3 -m venv venv
-source venv/bin/activate   # On Windows: venv\Scripts\activate
-```
-
-### 3. Install Dependencies
-
-```bash
-pip install -r requirements.txt
-```
-
-### 4. Apply Migrations
-
-```bash
-python manage.py migrate
-```
-
-### 5. Create a Superuser (admin account)
-
-```bash
-python manage.py createsuperuser
-```
-
-### 6. Run the Server
-
-```bash
-python manage.py runserver
-```
-
-Visit the app at: **http://127.0.0.1:8000/**
-
----
-
-## Usage
-
-1. **Sign Up** for a new account or log in with existing credentials.
-2. **Add Workouts** (run, bike, swim, strength, or custom).
-3. **Track Progress** through interactive statistics and charts.
-4. **Update Profile** with personal information and a profile picture.
-5. **Export Workouts** to CSV for archiving or sharing.
-
----
-
-## Project Structure
-
-```
-26point2/
-│
-├── marathon/              # Main Django project
-│   ├── settings.py        # Global settings
-│   ├── urls.py            # Root URL routing
-│   └── templates/         # Global templates (registration, base, etc.)
-│
-├── training/              # Core app
-│   ├── models.py          # Workout & Profile models
-│   ├── views.py           # Core logic (CRUD, stats, profile, signup)
-│   ├── forms.py           # Custom forms (Workout, Profile, UserUpdate)
-│   ├── urls.py            # Training-related routes
-│   └── templates/training # App-specific templates
-│
-├── media/                 # User-uploaded profile pictures
-├── requirements.txt       # Project dependencies
-└── manage.py              # Django entry point
-```
-
----
-
-## Why This Project Stands Out
-
-- Implements both **core Django fundamentals** and **advanced concepts** (signals, custom forms, data visualization).
-- Designed for **real-world usability** with clean UI/UX.
-- Balances simplicity and functionality, making it approachable yet impressive in scope.
-
----
-
-## License
-
-This project is open-source and available under the **MIT License**.
-
----
-
-Made with dedication and long miles on the road 🏃‍♂️💨
+- Mobile responsive with Bootstrap and CSS media queries
+- Users must create an account to see their personal dashboard and training plan
+- Charts and graphs are built with JavaScript for mileage, pace, and progress
+- Future updates could connect to outside APIs like Strava or Garmin
