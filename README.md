@@ -7,7 +7,16 @@ Overview
 The project uses Django for the backend and JavaScript on the frontend. The design is mobile responsive so it works on both computers and phones.
 
 Distinctiveness and Complexity
-This project is different from the other CS50W projects. It is not a wiki, not an e-commerce store, not an email client, and not a social network. It is built specifically for runners to manage training and performance. That makes it clearly distinct.
+
+The idea for 26point2 came from wanting to build something practical that I would actually use. I run and train regularly, and I know how important it is to track mileage, pace, and training plans. None of the course projects deal with structured training, performance tracking, or data visualization. Building a marathon training app gave me the chance to take skills from the course and apply them to a completely different domain that has real world value.
+
+This project is very different from the four course projects. The Wiki project is a basic content management system, while 26point2 is focused on structured training data, which is more complex because of scheduling, user progress, and analytics. The Commerce project is about buying and selling items, but 26point2 is not about transactions at all. The Mail project is an email client, while 26point2 focuses on workouts and training logs rather than messaging. The Network project is about social interactions and following users, but 26point2 is centered on individual performance and training, not building a social feed. By comparing these side by side, it is clear that 26point2 is distinct in purpose and design.
+
+In terms of complexity, the project required more than simple CRUD operations. It uses multiple Django models to handle users, runs, and training plans. These models interact in ways that require logic beyond just storing and retrieving records. For example, a training plan has to generate a schedule that adapts to dates and distances, while a run log has to store metrics like mileage and pace that can then be aggregated for charts. Authentication was implemented to give users personalized dashboards, which adds another layer of complexity beyond anonymous CRUD.
+
+On the frontend, I wanted the app to be interactive and useful, so I added JavaScript features like dynamic charts to show weekly mileage or pace trends. This required pulling data from the backend and displaying it in a way that updates without full page reloads. I also made the entire application responsive so it works on phones, which is important because runners often log workouts from mobile devices. Making the site usable across different screen sizes added more design and testing challenges.
+
+Finally, the project was designed with future expansion in mind. While the course requirements only asked for Django, JavaScript, and responsiveness, I structured the app so it could eventually connect with external APIs like Strava or Garmin to import workout data automatically. This shows that the project is not just a class assignment but a foundation for something that could be taken further. These decisions make 26point2 more complex and ambitious than the other projects, while staying practical and well defined.
 
 It is also more complex than the earlier projects:
 
